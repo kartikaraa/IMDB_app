@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>Movie and Show Management System - Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  </head>
+  <body>
+    
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="/home">Movie and Show Management System</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Production Hub
+                </a>
+                <ul class="dropdown-menu">
+                  {% if role == 'eksekutif' %}
+                      <li><a class="dropdown-item" href="/production_companies">Production Companies</a></li>
+                      <li><a class="dropdown-item" href="/production_company_types">Production Company Types</a></li>
+                      <li><a class="dropdown-item" href="/production_countries">Production Countries</a></li>
+                      <li><a class="dropdown-item" href="/production_country_types">Production Country Types</a></li>
+                      <li><a class="dropdown-item" href="/networks">Networks</a></li>
+                      <li><a class="dropdown-item" href="/network_types">Network Types</a></li>
+                      <li><a class="dropdown-item" href="/air_dates">Air Dates</a></li>
+                  
+                  {% elif role == 'produser' %}
+                      <li><a class="dropdown-item" href="/production_companies">Production Companies</a></li>
+                      <li><a class="dropdown-item" href="/production_company_types">Production Company Types</a></li>
+                      <li><a class="dropdown-item" href="/shows">Shows</a></li>
+                      <li><a class="dropdown-item" href="/title_basics">Title Basics</a></li>
+                      <li><a class="dropdown-item" href="/show_titles">Show Titles</a></li>
+                      <li><a class="dropdown-item" href="/title_directors">Title Directors</a></li>
+                      <li><a class="dropdown-item" href="/title_writers">Title Writers</a></li>
+                      <li><a class="dropdown-item" href="/air_dates">Air Dates</a></li>
+                      <li><a class="dropdown-item" href="/languages">Languages</a></li>
+                      <li><a class="dropdown-item" href="/spoken_languages">Spoken Languages</a></li>
+                      <li><a class="dropdown-item" href="/professions">Professions</a></li>
+                      <li><a class="dropdown-item" href="/persons">Persons</a></li>
+                      <li><a class="dropdown-item" href="/person_professions">Person Professions</a></li>
+                  {% endif %}
+              </ul>
+
+              </li>
+              {% if role == 'eksekutif' %}
+              <li class="nav-item">
+                <a class="nav-link" href="/eksekutif">Eksekutif</a>
+              </li>
+              {% elif role == 'produser' %}
+                <li class="nav-item">
+                  <a class="nav-link" href="/produser">Produser</a>
+                </li>
+              {% elif role == 'user' %}
+                <li class="nav-item">
+                  <a class="nav-link" href="/user">User</a>
+                </li>
+              {% endif %}
+              <li class="nav-item">
+                <a class="nav-link" href="/search">Search</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/home">Home</a>
+              </li>            
+              <li class="nav-item">
+                <a class="nav-link" href="/logout">Logout</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    
+    <div class="container mt-4">
+      <h1 class="text-center mb-5">🎬 Produser Dashboard</h1>
+
+      <!-- Section: Popularity of Projects -->
+      <div class="card mb-4">
+          <div class="card-header bg-primary text-white">📊 Popularity of Projects</div>
+          <div class="card-body">
+              <img src="{{ popularity_img }}" alt="Popularity Chart" class="img-fluid">
+          </div>
+      </div>
+
+      <!-- Section: Episode Duration vs Popularity -->
+      <div class="card mb-4">
+          <div class="card-header bg-warning text-dark">⏱️ Episode Duration vs Popularity</div>
+          <div class="card-body">
+              <img src="{{ duration_vs_popularity_img }}" alt="Episode Duration vs Popularity" class="img-fluid">
+          </div>
+      </div>
+
+      <!-- Section: Film and TV Show Counts by Type -->
+      <div class="card mb-4">
+          <div class="card-header bg-success text-white">🎥 Film and TV Show Counts by Type</div>
+          <ul class="list-group list-group-flush">
+              {% for type, count in title_type_data %}
+                  <li class="list-group-item">{{ type }}: {{ count }} Shows</li>
+              {% endfor %}
+          </ul>
+      </div>
+
+      <!-- Section: Average Rating by Type -->
+      <div class="card mb-4">
+          <div class="card-header bg-info text-white">⭐ Average Rating by Type</div>
+          <ul class="list-group list-group-flush">
+              {% for type, avg_rating in rating_data %}
+                  <li class="list-group-item">{{ type }}: {{ avg_rating }}</li>
+              {% endfor %}
+          </ul>
+      </div>
+
+      <!-- Section: Release Month Analysis -->
+      <div class="card mb-4">
+        <div class="card-header bg-info text-white">📅 Release Month Analysis</div>
+        <ul class="list-group list-group-flush">
+            {% for month, avg_rating, avg_popularity, total_shows in release_month_data %}
+                <li class="list-group-item">Month {{ month }}: Avg Rating: {{ avg_rating }}, Avg Popularity: {{ avg_popularity }}, Total Shows: {{ total_shows }}</li>
+            {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Section: Talkshow Recommendations -->
+      <div class="card mb-4">
+          <div class="card-header bg-primary text-white">🎤 Talkshow Recommendations</div>
+          <ul class="list-group list-group-flush">
+              {% for show_id, show_name, avg_rating, popularity in talkshow_recommendations %}
+                  <li class="list-group-item">{{ show_name }} - Rating: {{ avg_rating }} - Popularity: {{ popularity }}</li>
+              {% endfor %}
+          </ul>
+      </div>
+
+      <!-- Section: Genre with Highest Rating -->
+      <div class="card mb-4">
+        <div class="card-header bg-success text-white">🎬 Genre with Highest Rating</div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">History - Avg Rating: 7.36 - Total Titles: 44,973</li>
+            <li class="list-group-item">Documentary - Avg Rating: 7.24 - Total Titles: 190,714</li>
+            <li class="list-group-item">Biography - Avg Rating: 7.23 - Total Titles: 31,135</li>
+            <li class="list-group-item">Animation - Avg Rating: 7.14 - Total Titles: 178,364</li>
+            <li class="list-group-item">Adventure - Avg Rating: 7.12 - Total Titles: 166,173</li>
+            <li class="list-group-item">Crime - Avg Rating: 7.12 - Total Titles: 158,569</li>
+            <li class="list-group-item">Family - Avg Rating: 7.09 - Total Titles: 107,741</li>
+            <li class="list-group-item">Mystery - Avg Rating: 7.09 - Total Titles: 70,474</li>
+            <li class="list-group-item">Music - Avg Rating: 7.09 - Total Titles: 47,175</li>
+            <li class="list-group-item">Sport - Avg Rating: 7.09 - Total Titles: 29,880</li>
+            <li class="list-group-item">Fantasy - Avg Rating: 7.08 - Total Titles: 61,421</li>
+            <li class="list-group-item">Game-Show - Avg Rating: 7.08 - Total Titles: 37,085</li>
+            <li class="list-group-item">Drama - Avg Rating: 7.06 - Total Titles: 502,218</li>
+            <li class="list-group-item">Reality-TV - Avg Rating: 7.05 - Total Titles: 80,429</li>
+            <li class="list-group-item">War - Avg Rating: 7.05 - Total Titles: 15,966</li>
+            <li class="list-group-item">Action - Avg Rating: 7.04 - Total Titles: 187,128</li>
+            <li class="list-group-item">Western - Avg Rating: 7.00 - Total Titles: 16,943</li>
+            <li class="list-group-item">Comedy - Avg Rating: 6.99 - Total Titles: 459,356</li>
+            <li class="list-group-item">Romance - Avg Rating: 6.93 - Total Titles: 116,536</li>
+            <li class="list-group-item">Short - Avg Rating: 6.83 - Total Titles: 172,244</li>
+            <li class="list-group-item">News - Avg Rating: 6.81 - Total Titles: 20,713</li>
+            <li class="list-group-item">Talk-Show - Avg Rating: 6.79 - Total Titles: 42,766</li>
+            <li class="list-group-item">Sci-Fi - Avg Rating: 6.67 - Total Titles: 37,143</li>
+            <li class="list-group-item">Musical - Avg Rating: 6.63 - Total Titles: 13,760</li>
+            <li class="list-group-item">Film-Noir - Avg Rating: 6.46 - Total Titles: 873</li>
+            <li class="list-group-item">Thriller - Avg Rating: 6.44 - Total Titles: 62,002</li>
+            <li class="list-group-item">Adult - Avg Rating: 6.26 - Total Titles: 22,454</li>
+            <li class="list-group-item">Horror - Avg Rating: 6.11 - Total Titles: 61,981</li>
+        </ul>
+      </div>
+
+    
+    <footer class="bg-primary text-light text-center p-3 mt-5 shadow-sm">
+      <p>&copy; 2024 Movie and Show Management System</p>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  </body>
+</html>
